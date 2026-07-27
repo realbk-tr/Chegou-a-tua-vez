@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verificando...</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="loader-page">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <h1 style="margin-top:20px;font-size:20px;font-weight:700">Verificando seus dados</h1>
+      <p style="margin-top:6px;font-size:14px;color:#9ca3af">Por favor aguarde...</p>
+      <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    </div>
+  </main>
+
+  <script>
+    const bar = document.getElementById("bar");
+    let p = 10;
+    const iv = setInterval(() => {
+      p += 5;
+      bar.style.width = p + "%";
+      if (p >= 100) {
+        clearInterval(iv);
+        window.location.href = "withdraw-vsl.html";
+      }
+    }, 150);
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parabéns — Fortune Tiger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="temple-page">
+    <div class="container">
+      <section class="card">
+        <div class="emoji-lg">🎉</div>
+        <h1 style="margin-top:12px;color:#4ade80;font-size:24px;font-weight:800">Parabéns!</h1>
+        <p style="margin-top:6px;font-weight:600;color:#fff">Cadastro realizado com sucesso!</p>
+        <p class="subtitle">Você ganhou <strong>10 rodadas grátis</strong> no Fortune Tiger</p>
+
+        <div class="badge-yellow">🟨 10 Rodadas Grátis</div>
+        <a href="game.html" class="btn-primary">🐅 Começar a Jogar</a>
+      </section>
+
+      <section class="card comments" style="margin-top:16px">
+        <h2>💬 Comentários Recentes</h2>
+        <div id="comments-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const comments = [
+      { user: "@maria_f", time: "há 2 minutos", text: "Ainda estou emocionada 🙏. Joguei o Fortune Tiger, ganhei e recebi os 115.000 KZ sem complicações." },
+      { user: "@joao_k", time: "há 5 minutos", text: "No início pensei que fosse só conversa, mas resolvi tentar. Joguei, ganhei e o dinheiro caiu mesmo. 💰" },
+      { user: "@ana_luisa", time: "há 8 minutos", text: "Recebi 98.000 KZ na minha conta! Incrível como funciona rápido. Recomendo a todos! 🐅🎉" },
+      { user: "@carlos_m", time: "há 12 minutos", text: "Já é a segunda vez que jogo e ganho. Desta vez foram 121.000 KZ. Fortune Tiger é real! 🔥" },
+      { user: "@sofia_d", time: "há 15 minutos", text: "Minha amiga me indicou e eu não acreditei até jogar. Ganhei 87.000 KZ nas rodadas grátis! 🙌" }
+    ];
+    const list = document.getElementById("comments-list");
+    list.innerHTML = comments.map(c => `
+      <div class="comment">
+        <div class="comment-head"><span class="user">${c.user}</span><span class="time">${c.time}</span></div>
+        <p>${c.text}</p>
+        <div class="comment-actions"><button>👍</button><button>👎</button><button>Responder</button></div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

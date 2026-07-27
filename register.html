@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Criar Conta — Fortune Tiger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="temple-page">
+    <div class="container">
+      <form class="card" onsubmit="event.preventDefault(); window.location.href='register-success.html';">
+        <img class="tiger-avatar" src="assets/tiger-header.png" alt="Fortune Tiger" />
+        <h1 class="title-yellow">CRIAR CONTA</h1>
+        <p class="subtitle">Registe-se e ganhe 10 jogadas grátis</p>
+
+        <div class="form-body stack">
+          <input type="text" placeholder="Seu nome" required />
+          <input type="tel" placeholder="Número de telefone" required />
+        </div>
+
+        <button type="submit" class="btn-primary">🐅 Registar</button>
+        <p class="tiny">Já tem conta? <a href="login.html" class="link-yellow">Entrar</a></p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

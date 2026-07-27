@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assista para receber seus ganhos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="vsl-page">
+    <div class="vsl-card">
+      <h1 class="vsl-title">🎉 Assista para receber seus ganhos</h1>
+      <p class="vsl-sub">Veja o vídeo abaixo para finalizar o seu levantamento</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://player-vz-9dc38d05-56e.tv.pandavideo.com/embed/?v=1b805adb-6481-45bd-b5da-8b602b923031"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="checkout-box is-visible" id="checkoutBox">
+        <p id="checkoutStatus">Clique abaixo para continuar para o pagamento.</p>
+        <a class="checkout-btn" id="checkoutLink" href="https://SEU-CHECKOUT-AQUI.com" target="_blank" rel="noopener noreferrer">💳 Pagar Taxa Anti-Robô</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const checkoutLink = document.getElementById("checkoutLink");
+    const checkoutUrl = "https://culonga.com/checkout/70372949-5b6e-46f8-8341-517c9292fa28";
+    checkoutLink.href = checkoutUrl;
+  </script>
+</body>
+</html>

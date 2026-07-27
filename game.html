@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fortune Tiger — Jogar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-page">
+    <div class="game-inner">
+      <div class="game-head">
+        <div class="stat-box"><div class="k">RODADAS</div><div class="v" id="rounds">0/10</div></div>
+        <div class="game-title">
+          <h1>FORTUNE TIGER</h1>
+          <p>Olá, Jogador 👋</p>
+        </div>
+        <div class="stat-box"><div class="k">SALDO</div><div class="v"><span id="balance-top">0</span> Kz</div></div>
+      </div>
+
+      <img class="mascot" src="assets/tiger-header.png" alt="Tiger" />
+
+      <div class="slot-frame">
+        <div class="slot-grid" id="grid"></div>
+      </div>
+
+      <div class="marquee">🐅 Ganhe grandes prémios! 🎰 Multiplicadores até 2500x 💰</div>
+
+      <div class="stats-row">
+        <div class="mini-stat"><div class="k">💰 SALDO</div><div class="v"><span id="balance">0</span> Kz</div></div>
+        <div class="mini-stat"><div class="k">🎲 APOSTA</div><div class="v white"><span id="bet">500</span> Kz</div></div>
+        <div class="mini-stat"><div class="k">🏆 GANHO</div><div class="v"><span id="win">0</span> Kz</div></div>
+      </div>
+
+      <div class="controls">
+        <button class="circle-btn" title="Turbo">⚡</button>
+        <button class="circle-btn" id="minus">−</button>
+        <button class="spin-btn" id="spin">JOGAR</button>
+        <button class="circle-btn" id="plus">+</button>
+        <button class="circle-btn small">AUTO</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SYMBOLS = ["🐅","🏮","🎎","🎆","💎","🔔","🐅","🏮","🎆"];
+    const rand = () => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+    const randGrid = () => Array.from({length: 9}, rand);
+
+    const grid = document.getElementById("grid");
+    const balanceEl = document.getElementById("balance");
+    const balanceTop = document.getElementById("balance-top");
+    const roundsEl = document.getElementById("rounds");
+    const winEl = document.getElementById("win");
+    const betEl = document.getElementById("bet");
+    const spinBtn = document.getElementById("spin");
+
+    let bet = 500;
+    let balance = 0;
+    let rounds = 0;
+    let spinning = false;
+
+    function render(cells, spin=false) {
+      grid.innerHTML = cells.map(s => `<div class="slot-cell${spin ? " spin" : ""}">${s}</div>`).join("");
+    }
+    render(SYMBOLS);
+
+    document.getElementById("minus").onclick = () => { bet = Math.max(100, bet - 100); betEl.textContent = bet; };
+    document.getElementById("plus").onclick = () => { bet += 100; betEl.textContent = bet; };
+
+    spinBtn.onclick = () => {
+      if (spinning || rounds >= 10) return;
+      spinning = true;
+      const iv = setInterval(() => render(randGrid(), true), 80);
+      setTimeout(() => {
+        clearInterval(iv);
+        render(randGrid());
+        const w = (Math.floor(Math.random() * 5) + 3) * bet;
+        winEl.textContent = w;
+        balance += w;
+        balanceEl.textContent = balance;
+        balanceTop.textContent = balance;
+        rounds++;
+        roundsEl.textContent = rounds + "/10";
+        spinning = false;
+        if (rounds >= 10) {
+          setTimeout(() => window.location.href = "withdraw.html", 1200);
+        }
+      }, 1400);
+    };
+  </script>
+</body>
+</html>
